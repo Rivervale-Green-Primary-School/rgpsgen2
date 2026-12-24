@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rivervale Legends: Gen 2 — P2 A (P2-Acorn)</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --surface: #ffffff;
+      --surface-2: #eaf2e6;
+      --text: #1b2a1e;
+      --text-muted: #526656;
+      --primary: #2e7d32;
+      --primary-hover: #256628;
+      --accent: #f59e0b;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --border: #d5e2d1;
+      --shadow: 0 8px 24px rgba(27, 42, 30, 0.08);
+      --radius: 16px;
+      --badge-bg: #f8fbf6;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1711;
+      --surface: #18241b;
+      --surface-2: #223326;
+      --text: #eef5ef;
+      --text-muted: #9eb3a2;
+      --primary: #4caf50;
+      --primary-hover: #43a047;
+      --accent: #fbbf24;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --border: #2c4231;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --badge-bg: #1e2d22;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 2px;
+    }
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Inputs */
+    button, .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { filter: brightness(0.96); }
+    .btn-accent { background: var(--accent); color: #1b2a1e; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: var(--danger-hover); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(46,125,50,0.18); }
+    label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; color: var(--text-muted); }
+
+    /* Layout */
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 18px 60px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .card h3 { font-size: 1rem; margin-bottom: 10px; color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .hidden { display: none !important; }
+
+    /* Login */
+    .login-wrap {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      text-align: center;
+    }
+    .login-logo {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      margin-bottom: 14px;
+    }
+    .form-group { margin-bottom: 14px; text-align: left; }
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+    .launch-pill {
+      display: inline-block;
+      background: var(--surface-2);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* Preview Banner */
+    .preview-banner {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #1b2a1e;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Redeem Box */
+    .redeem-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .redeem-row input { flex: 1; min-width: 180px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+
+    /* Progress Bars */
+    .progress-item {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .progress-title { font-weight: 700; font-size: 0.98rem; display: flex; align-items: center; gap: 6px; }
+    .progress-meta { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #66bb6a);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .progress-fill.done {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .pill-treat { background: #fef3c7; color: #92400e; }
+    .pill-badge { background: #dcfce7; color: #166534; }
+
+    /* Badges Grid */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .badge-card {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+    .badge-card:hover { transform: translateY(-2px); }
+    .badge-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      overflow: hidden;
+    }
+    .badge-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badge-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+    .badge-desc { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* Emoji Picker */
+    .emoji-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .emoji-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      font-size: 1.3rem;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+    }
+    .emoji-btn.selected {
+      border-color: var(--primary);
+      background: var(--surface-2);
+      transform: scale(1.08);
+    }
+
+    /* Tables / Lists */
+    .admin-table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th { color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    code {
+      background: var(--surface-2);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal h2 { margin-bottom: 12px; }
+    .notif-item {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #1b2a1e;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 300;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .toast.error { background: var(--danger); }
+    .toast.success { background: var(--primary); }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      background: var(--badge-bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+    .preview-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      background: var(--surface);
+      overflow: hidden;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+    .preview-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="https://i.postimg.cc/T3ZQ4zNn/Rivervale-Green-Primary-School-logo(White-background)-Photoroom.png" alt="RGPS Logo" />
+      <div>
+        <h1>Rivervale Legends: Gen 2</h1>
+        <p>Rivervale Green Primary School • P2 A (P2-Acorn)</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="themeToggle" class="btn btn-secondary btn-sm" title="Switch Theme">🌙 Dark Mode</button>
+      <button id="previewBtn" class="btn btn-accent btn-sm hidden">👁️ Preview Student View</button>
+      <button id="logoutBtn" class="btn btn-danger btn-sm hidden">Log Out</button>
+    </div>
+  </header>
+
+  <!-- Teacher Preview Banner -->
+  <div id="previewBanner" class="preview-banner hidden">
+    <span>👀 Teacher Preview Mode — Any test badges redeemed or prizes triggered here will automatically delete when you exit.</span>
+    <button id="exitPreviewBtn" class="btn btn-danger btn-sm">Exit Preview &amp; Clear Test Data</button>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-wrap">
+    <div class="card login-card">
+      <img class="login-logo" src="https://i.postimg.cc/T3ZQ4zNn/Rivervale-Green-Primary-School-logo(White-background)-Photoroom.png" alt="RGPS Logo" />
+      <div class="launch-pill">🚀 Launching January 1, 2027</div>
+      <h2 style="justify-content:center; margin-bottom:6px;">Rivervale Legends: Gen 2</h2>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px;">P2 A (P2-Acorn) Badge &amp; Prize Hub</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" type="text" placeholder="Enter Teacher or Maxon" required autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:11px;">Log In</button>
+        <div id="loginError" class="error-msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- STUDENT VIEW -->
+  <main id="studentView" class="container hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 style="margin-bottom:2px;">Welcome, <span id="studentNameLabel">Maxon</span>! 🎉</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted);">Enter a secret code from your teacher to unlock a new badge.</p>
+        </div>
+        <div style="background:var(--surface-2); padding:8px 16px; border-radius:12px; border:1px solid var(--border); font-weight:800; color:var(--primary);">
+          🏅 <span id="unlockedCount">0</span> Badges Unlocked
+        </div>
+      </div>
+
+      <form id="redeemForm" class="redeem-row">
+        <input id="codeInput" type="text" placeholder="Enter secret code (e.g. ACORN1)" required autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Redeem Code</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>📊 Prize Progress Bars</h2>
+      <div id="studentProgressList"></div>
+    </div>
+
+    <div class="card">
+      <h2>🏆 Your Badge Collection</h2>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">Locked badges stay hidden as a surprise until you unlock them!</p>
+      <div id="studentBadgeGrid" class="badge-grid"></div>
+    </div>
+  </main>
+
+  <!-- TEACHER / ADMIN VIEW -->
+  <main id="adminView" class="container hidden">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2 style="margin-bottom:2px;">🛡️ Teacher Admin Panel</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted);">Manage secret codes, custom badges, prize progress bars, and notifications.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="openNotifBtn" class="btn btn-secondary btn-sm">🔔 Prize Notifications (<span id="notifBadgeCount">0</span>)</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Create Badge & Secret Code -->
+      <div class="card">
+        <h3>➕ Create Badge &amp; Secret Code</h3>
+        <form id="createBadgeForm">
+          <div class="form-group">
+            <label for="newBadgeName">Badge Name *</label>
+            <input id="newBadgeName" type="text" placeholder="e.g. Super Reader" required />
+          </div>
+          <div class="form-group">
+            <label for="newBadgeCode">Secret Code *</label>
+            <input id="newBadgeCode" type="text" placeholder="e.g. READ27" style="text-transform:uppercase;" required />
+          </div>
+          <div class="form-group">
+            <label for="newBadgeDesc">Short Description</label>
+            <input id="newBadgeDesc" type="text" placeholder="e.g. Completed 5 books!" />
+          </div>
+
+          <div class="form-group">
+            <label>Choose an Emoji OR Upload an Image * <span id="badgeVisualPreview" class="preview-thumb hidden"></span></label>
+            <div class="emoji-picker" id="badgeEmojiPicker"></div>
+            <div style="margin-top:8px;">
+              <label for="newBadgeImage" style="font-weight:600; font-size:0.78rem;">Or upload an image file:</label>
+              <input id="newBadgeImage" type="file" accept="image/*" />
+            </div>
+            <div id="badgeVisualError" class="error-msg"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Save Badge &amp; Code</button>
+        </form>
+      </div>
+
+      <!-- Add Prize Progress Bar -->
+      <div class="card">
+        <h3>🎯 Add Prize Progress Bar</h3>
+        <form id="createPrizeForm">
+          <div class="form-group">
+            <label for="prizeType">Reward Type *</label>
+            <select id="prizeType">
+              <option value="treat">Treat / Physical Prize (e.g. Candy)</option>
+              <option value="badge">Bonus Badge (Added to Collection)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prizeName" id="prizeNameLabel">Prize Name *</label>
+            <input id="prizeName" type="text" placeholder="e.g. Candy Treat 🍬" required />
+          </div>
+          <div class="form-group">
+            <label for="prizeTarget">Badges Required *</label>
+            <input id="prizeTarget" type="number" min="1" max="100" value="3" required />
+          </div>
+
+          <!-- Extra visual selector when reward type is Bonus Badge -->
+          <div id="prizeBadgeVisualSection" class="form-group hidden">
+            <label>Select Emoji OR Upload Image for Bonus Badge * <span id="prizeVisualPreview" class="preview-thumb hidden"></span></label>
+            <div class="emoji-picker" id="prizeEmojiPicker"></div>
+            <div style="margin-top:8px;">
+              <label for="prizeBadgeImage" style="font-weight:600; font-size:0.78rem;">Or upload an image:</label>
+              <input id="prizeBadgeImage" type="file" accept="image/*" />
+            </div>
+            <div id="prizeVisualError" class="error-msg"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Add Progress Bar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Current Progress Bars -->
+    <div class="card">
+      <h3>📊 Active Prize Progress Bars</h3>
+      <div class="admin-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Reward</th>
+              <th>Badges Required</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminPrizeTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- All Badges & Secret Codes -->
+    <div class="card">
+      <h3>🔑 All Badges &amp; Secret Codes (<span id="totalCodesCount">0</span>)</h3>
+      <div class="admin-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Badge</th>
+              <th>Name</th>
+              <th>Secret Code</th>
+              <th>Maxon Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminBadgeTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Teacher Notification Modal -->
+  <div id="notifModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>🔔 Student Prize Notifications</h2>
+      <div id="notifList"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button id="clearAllNotifsBtn" class="btn btn-secondary btn-sm">Clear All</button>
+        <button id="closeNotifBtn" class="btn btn-primary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = "rgps_legends_gen2_state_v1";
+    const THEME_KEY = "rgps_legends_gen2_theme_v1";
+
+    const EMOJI_OPTIONS = ["🌟","🏅","🏆","🎖️","🔥","💎","📚","✏️","🎨","🎵","⚽","🌱","🍀","🦋","🦉","🎉","🍬","🍭","🎁","👑"];
+
+    const STARTER_BADGES = [
+      { id: "b1",  name: "Acorn Starter",    code: "ACORN1",  desc: "Welcome to P2-Acorn!",          visualType: "emoji", visual: "🌱" },
+      { id: "b2",  name: "Kindness Star",    code: "KIND2",   desc: "Helped a classmate kindly.",    visualType: "emoji", visual: "💛" },
+      { id: "b3",  name: "Super Reader",     code: "READ3",   desc: "Awesome reading effort!",       visualType: "emoji", visual: "📚" },
+      { id: "b4",  name: "Neat Writer",      code: "WRITE4",  desc: "Very neat handwriting!",        visualType: "emoji", visual: "✏️" },
+      { id: "b5",  name: "Math Explorer",    code: "MATH5",   desc: "Great problem solving.",        visualType: "emoji", visual: "🔢" },
+      { id: "b6",  name: "Team Player",      code: "TEAM6",   desc: "Worked well with your group.",  visualType: "emoji", visual: "🤝" },
+      { id: "b7",  name: "Eco Hero",         code: "GREEN7",  desc: "Kept the classroom clean!",     visualType: "emoji", visual: "♻️" },
+      { id: "b8",  name: "Focus Master",     code: "FOCUS8",  desc: "Listened attentively in class.",visualType: "emoji", visual: "🎯" },
+      { id: "b9",  name: "Creative Spark",   code: "ART9",    desc: "Fantastic creative work!",      visualType: "emoji", visual: "🎨" },
+      { id: "b10", name: "PE Champion",      code: "RUN10",   desc: "Great energy during PE!",       visualType: "emoji", visual: "⚽" },
+      { id: "b11", name: "Polite Legend",    code: "PLEASE11",desc: "Used polite words all day.",    visualType: "emoji", visual: "😊" },
+      { id: "b12", name: "Brave Question",   code: "ASK12",   desc: "Asked a thoughtful question.",  visualType: "emoji", visual: "💡" },
+      { id: "b13", name: "Punctual Pal",     code: "TIME13",  desc: "Ready on time every morning!",  visualType: "emoji", visual: "⏰" },
+      { id: "b14", name: "Storyteller",      code: "STORY14", desc: "Shared a wonderful story.",     visualType: "emoji", visual: "📖" },
+      { id: "b15", name: "Music Beat",       code: "MUSIC15", desc: "Great participation in music.", visualType: "emoji", visual: "🎵" },
+      { id: "b16", name: "Rivervale Legend", code: "RGPS16",  desc: "A true P2-Acorn legend!",       visualType: "emoji", visual: "🏆" }
+    ];
+
+    const DEFAULT_STATE = {
+      badges: STARTER_BADGES,
+      prizes: [
+        { id: "p1", type: "treat", name: "Candy Treat", target: 3, visualType: "emoji", visual: "🍬", claimedBy: [] },
+        { id: "p2", type: "badge", name: "Golden Acorn Bonus", target: 5, visualType: "emoji", visual: "👑", claimedBy: [] }
+      ],
+      students: {
+        Maxon: { unlockedBadgeIds: [] }
+      },
+      notifications: []
+    };
+
+    let state = loadState();
+    let currentUser = null; // { role: 'teacher' | 'student', name: string }
+    let previewSnapshot = null; // Holds deep copy of state during Teacher Preview Mode
+
+    let selectedBadgeVisual = { type: null, value: "" };
+    let selectedPrizeVisual = { type: null, value: "" };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        if (!parsed.badges) parsed.badges = structuredClone(STARTER_BADGES);
+        if (!parsed.prizes) parsed.prizes = [];
+        if (!parsed.students) parsed.students = { Maxon: { unlockedBadgeIds: [] } };
+        if (!parsed.students.Maxon) parsed.students.Maxon = { unlockedBadgeIds: [] };
+        if (!parsed.notifications) parsed.notifications = [];
+        return parsed;
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      if (previewSnapshot) return; // Do NOT persist preview test actions
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg, type = "info") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast " + (type === "error" ? "error" : type === "success" ? "success" : "");
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function renderVisualInner(visualType, visual) {
+      if (visualType === "image" && visual) {
+        return `<img src="${visual}" alt="Badge" />`;
+      }
+      return visual || "🏅";
+    }
+
+    // THEME
+    const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    updateThemeBtn();
+
+    function updateThemeBtn() {
+      const cur = document.documentElement.getAttribute("data-theme");
+      document.getElementById("themeToggle").textContent = cur === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
+      updateThemeBtn();
+    });
+
+    // EMOJI PICKERS
+    function initEmojiPicker(containerId, targetObj, previewId, fileInputId, errorId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      EMOJI_OPTIONS.forEach(emoji => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "emoji-btn";
+        btn.textContent = emoji;
+        btn.addEventListener("click", () => {
+          container.querySelectorAll(".emoji-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          targetObj.type = "emoji";
+          targetObj.value = emoji;
+          document.getElementById(fileInputId).value = "";
+          const prev = document.getElementById(previewId);
+          prev.innerHTML = emoji;
+          prev.classList.remove("hidden");
+          document.getElementById(errorId).textContent = "";
+        });
+        container.appendChild(btn);
+      });
+
+      document.getElementById(fileInputId).addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          container.querySelectorAll(".emoji-btn").forEach(b => b.classList.remove("selected"));
+          targetObj.type = "image";
+          targetObj.value = reader.result;
+          const prev = document.getElementById(previewId);
+          prev.innerHTML = `<img src="${reader.result}" alt="Preview" />`;
+          prev.classList.remove("hidden");
+          document.getElementById(errorId).textContent = "";
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    initEmojiPicker("badgeEmojiPicker", selectedBadgeVisual, "badgeVisualPreview", "newBadgeImage", "badgeVisualError");
+    initEmojiPicker("prizeEmojiPicker", selectedPrizeVisual, "prizeVisualPreview", "prizeBadgeImage", "prizeVisualError");
+
+    // PRIZE TYPE SWITCH
+    document.getElementById("prizeType").addEventListener("change", (e) => {
+      const isBadge = e.target.value === "badge";
+      document.getElementById("prizeBadgeVisualSection").classList.toggle("hidden", !isBadge);
+      document.getElementById("prizeNameLabel").textContent = isBadge ? "Bonus Badge Name *" : "Prize Name *";
+      document.getElementById("prizeName").placeholder = isBadge ? "e.g. Golden Acorn" : "e.g. Candy Treat 🍬";
+    });
+
+    // LOGIN
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("loginUser").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const err = document.getElementById("loginError");
+      err.textContent = "";
+
+      if (user.toLowerCase() === "teacher" && pass === "Teacher1") {
+        currentUser = { role: "teacher", name: "Teacher" };
+        enterApp();
+        if (state.notifications.length > 0) {
+          openNotifModal();
+        }
+      } else if (user.toLowerCase() === "maxon" && pass === "Maxon") {
+        currentUser = { role: "student", name: "Maxon" };
+        enterApp();
+      } else {
+        err.textContent = "Invalid username or password. Please try again.";
+      }
+    });
+
+    function enterApp() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+
+      if (currentUser.role === "teacher") {
+        document.getElementById("previewBtn").classList.remove("hidden");
+        document.getElementById("studentView").classList.add("hidden");
+        document.getElementById("adminView").classList.remove("hidden");
+        renderAdmin();
+      } else {
+        document.getElementById("previewBtn").classList.add("hidden");
+        document.getElementById("adminView").classList.add("hidden");
+        document.getElementById("studentView").classList.remove("hidden");
+        renderStudent();
+      }
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (previewSnapshot) exitPreviewMode(false);
+      currentUser = null;
+      document.getElementById("loginForm").reset();
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("studentView").classList.add("hidden");
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("previewBtn").classList.add("hidden");
+      document.getElementById("previewBanner").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    });
+
+    // PREVIEW MODE
+    document.getElementById("previewBtn").addEventListener("click", () => {
+      previewSnapshot = structuredClone(state);
+      document.getElementById("previewBanner").classList.remove("hidden");
+      document.getElementById("previewBtn").classList.add("hidden");
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("studentView").classList.remove("hidden");
+      renderStudent();
+      showToast("Preview Mode active. Test actions won't be saved.");
+    });
+
+    function exitPreviewMode(showMsg = true) {
+      if (previewSnapshot) {
+        state = previewSnapshot;
+        previewSnapshot = null;
+      }
+      document.getElementById("previewBanner").classList.add("hidden");
+      if (currentUser && currentUser.role === "teacher") {
+        document.getElementById("previewBtn").classList.remove("hidden");
+        document.getElementById("studentView").classList.add("hidden");
+        document.getElementById("adminView").classList.remove("hidden");
+        renderAdmin();
+      }
+      if (showMsg) showToast("Exited Preview Mode — test data cleared!", "success");
+    }
+    document.getElementById("exitPreviewBtn").addEventListener("click", () => exitPreviewMode(true));
+
+    // STUDENT VIEW
+    function getStudentData() {
+      if (!state.students.Maxon) state.students.Maxon = { unlockedBadgeIds: [] };
+      return state.students.Maxon;
+    }
+
+    function renderStudent() {
+      const student = getStudentData();
+      document.getElementById("studentNameLabel").textContent = "Maxon";
+      const unlockedIds = student.unlockedBadgeIds;
+      const unlockedBadges = state.badges.filter(b => unlockedIds.includes(b.id));
+      document.getElementById("unlockedCount").textContent = unlockedBadges.length;
+
+      // Render Progress Bars
+      const progContainer = document.getElementById("studentProgressList");
+      if (state.prizes.length === 0) {
+        progContainer.innerHTML = `<div class="empty-state">No prize progress bars set yet. Check back soon!</div>`;
+      } else {
+        progContainer.innerHTML = state.prizes.map(p => {
+          const count = unlockedBadges.length;
+          const pct = Math.min(100, Math.round((count / p.target) * 100));
+          const done = count >= p.target;
+          const tag = p.type === "badge"
+            ? `<span class="pill pill-badge">Bonus Badge</span>`
+            : `<span class="pill pill-treat">Prize / Treat</span>`;
+          return `
+            <div class="progress-item">
+              <div class="progress-header">
+                <div class="progress-title">${p.visualType === "emoji" ? (p.visual || "🎁") : "🏅"} ${escapeHtml(p.name)} ${tag}</div>
+                <div class="progress-meta">${done ? "🎉 Unlocked!" : `${count} / ${p.target} badges`}</div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${done ? "done" : ""}" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render ONLY Unlocked Badges (Hide locked badges!)
+      const grid = document.getElementById("studentBadgeGrid");
+      if (unlockedBadges.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No badges unlocked yet. Enter a secret code above to earn your first badge!</div>`;
+      } else {
+        grid.innerHTML = unlockedBadges.map(b => `
+          <div class="badge-card">
+            <div class="badge-icon">${renderVisualInner(b.visualType, b.visual)}</div>
+            <div class="badge-name">${escapeHtml(b.name)}</div>
+            <div class="badge-desc">${escapeHtml(b.desc || "")}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    // REDEEM CODE
+    document.getElementById("redeemForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("codeInput");
+      const code = input.value.trim().toUpperCase();
+      if (!code) return;
+
+      const badge = state.badges.find(b => (b.code || "").toUpperCase() === code);
+      if (!badge) {
+        showToast("Secret code not found. Double-check and try again!", "error");
+        return;
+      }
+
+      const student = getStudentData();
+      if (student.unlockedBadgeIds.includes(badge.id)) {
+        showToast(`You already unlocked "${badge.name}"!`, "info");
+        input.value = "";
+        return;
+      }
+
+      student.unlockedBadgeIds.push(badge.id);
+      checkPrizes(student);
+      saveState();
+      input.value = "";
+      renderStudent();
+      showToast(`🎉 Unlocked badge: ${badge.name}!`, "success");
+    });
+
+    function checkPrizes(student) {
+      const unlockedCount = state.badges.filter(b => student.unlockedBadgeIds.includes(b.id)).length;
+      state.prizes.forEach(p => {
+        if (!p.claimedBy) p.claimedBy = [];
+        if (unlockedCount >= p.target && !p.claimedBy.includes("Maxon")) {
+          p.claimedBy.push("Maxon");
+
+          if (p.type === "badge") {
+            const bonusId = "bonus_" + p.id;
+            if (!state.badges.some(b => b.id === bonusId)) {
+              state.badges.push({
+                id: bonusId,
+                name: p.name,
+                code: "",
+                desc: `Bonus badge earned at ${p.target} badges!`,
+                visualType: p.visualType || "emoji",
+                visual: p.visual || "🏅"
+              });
+            }
+            if (!student.unlockedBadgeIds.includes(bonusId)) {
+              student.unlockedBadgeIds.push(bonusId);
+            }
+            showToast(`🏆 Bonus Badge added to collection: ${p.name}!`, "success");
+          } else {
+            state.notifications.unshift({
+              id: "n_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+              student: "Maxon",
+              prize: p.name,
+              time: new Date().toLocaleString()
+            });
+            showToast(`🎁 Prize unlocked: ${p.name}! Your teacher has been notified.`, "success");
+          }
+        }
+      });
+    }
+
+    // ADMIN VIEW
+    function renderAdmin() {
+      document.getElementById("notifBadgeCount").textContent = state.notifications.length;
+      document.getElementById("totalCodesCount").textContent = state.badges.length;
+
+      // Prizes table
+      const pBody = document.getElementById("adminPrizeTable");
+      if (state.prizes.length === 0) {
+        pBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">No progress bars yet. Add one above!</td></tr>`;
+      } else {
+        pBody.innerHTML = state.prizes.map(p => `
+          <tr>
+            <td><span class="pill ${p.type === "badge" ? "pill-badge" : "pill-treat"}">${p.type === "badge" ? "Bonus Badge" : "Treat / Prize"}</span></td>
+            <td><strong>${p.visualType === "emoji" ? (p.visual || "🎁") : "🖼️"} ${escapeHtml(p.name)}</strong></td>
+            <td>${p.target} badges</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deletePrize('${p.id}')">Delete</button></td>
+          </tr>
+        `).join("");
+      }
+
+      // Badges table
+      const bBody = document.getElementById("adminBadgeTable");
+      const maxonIds = getStudentData().unlockedBadgeIds;
+      bBody.innerHTML = state.badges.map(b => `
+        <tr>
+          <td><div class="badge-icon" style="width:40px; height:40px; font-size:1.4rem; margin:0;">${renderVisualInner(b.visualType, b.visual)}</div></td>
+          <td><strong>${escapeHtml(b.name)}</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(b.desc || "")}</span></td>
+          <td>${b.code ? `<code>${escapeHtml(b.code)}</code>` : `<span style="font-size:0.75rem; color:var(--text-muted);">Milestone Bonus</span>`}</td>
+          <td>${maxonIds.includes(b.id) ? "✅ Unlocked" : "—"}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteBadge('${b.id}')">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    // CREATE BADGE & CODE
+    document.getElementById("createBadgeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const err = document.getElementById("badgeVisualError");
+      if (!selectedBadgeVisual.type || !selectedBadgeVisual.value) {
+        err.textContent = "Please select an emoji OR upload an image before creating the badge!";
+        return;
+      }
+      err.textContent = "";
+
+      const name = document.getElementById("newBadgeName").value.trim();
+      const code = document.getElementById("newBadgeCode").value.trim().toUpperCase();
+      const desc = document.getElementById("newBadgeDesc").value.trim();
+
+      if (state.badges.some(b => (b.code || "").toUpperCase() === code)) {
+        err.textContent = `Secret code "${code}" is already in use.`;
+        return;
+      }
+
+      state.badges.push({
+        id: "b_" + Date.now(),
+        name,
+        code,
+        desc,
+        visualType: selectedBadgeVisual.type,
+        visual: selectedBadgeVisual.value
+      });
+
+      saveState();
+      e.target.reset();
+      selectedBadgeVisual.type = null;
+      selectedBadgeVisual.value = "";
+      document.getElementById("badgeVisualPreview").classList.add("hidden");
+      document.querySelectorAll("#badgeEmojiPicker .emoji-btn").forEach(b => b.classList.remove("selected"));
+      renderAdmin();
+      showToast(`Created badge "${name}" with code ${code}!`, "success");
+    });
+
+    // CREATE PRIZE PROGRESS BAR
+    document.getElementById("createPrizeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = document.getElementById("prizeType").value;
+      const name = document.getElementById("prizeName").value.trim();
+      const target = Math.max(1, parseInt(document.getElementById("prizeTarget").value, 10) || 1);
+      const err = document.getElementById("prizeVisualError");
+      err.textContent = "";
+
+      let visualType = "emoji";
+      let visual = "🍬";
+
+      if (type === "badge") {
+        if (!selectedPrizeVisual.type || !selectedPrizeVisual.value) {
+          err.textContent = "Please select an emoji OR upload an image for the bonus badge!";
+          return;
+        }
+        visualType = selectedPrizeVisual.type;
+        visual = selectedPrizeVisual.value;
+      }
+
+      state.prizes.push({
+        id: "p_" + Date.now(),
+        type,
+        name,
+        target,
+        visualType,
+        visual,
+        claimedBy: []
+      });
+
+      saveState();
+      e.target.reset();
+      document.getElementById("prizeBadgeVisualSection").classList.add("hidden");
+      document.getElementById("prizeNameLabel").textContent = "Prize Name *";
+      selectedPrizeVisual.type = null;
+      selectedPrizeVisual.value = "";
+      document.getElementById("prizeVisualPreview").classList.add("hidden");
+      document.querySelectorAll("#prizeEmojiPicker .emoji-btn").forEach(b => b.classList.remove("selected"));
+      renderAdmin();
+      showToast(`Added progress bar for "${name}"!`, "success");
+    });
+
+    window.deletePrize = function(id) {
+      state.prizes = state.prizes.filter(p => p.id !== id);
+      saveState();
+      renderAdmin();
+      showToast("Progress bar removed.");
+    };
+
+    window.deleteBadge = function(id) {
+      state.badges = state.badges.filter(b => b.id !== id);
+      if (state.students.Maxon) {
+        state.students.Maxon.unlockedBadgeIds = state.students.Maxon.unlockedBadgeIds.filter(x => x !== id);
+      }
+      saveState();
+      renderAdmin();
+      showToast("Badge deleted.");
+    };
+
+    // NOTIFICATIONS MODAL
+    function openNotifModal() {
+      const list = document.getElementById("notifList");
+      if (state.notifications.length === 0) {
+        list.innerHTML = `<div class="empty-state">No new prize notifications.</div>`;
+      } else {
+        list.innerHTML = state.notifications.map(n => `
+          <div class="notif-item">
+            <div>
+              <strong>${escapeHtml(n.student)}</strong> earned <strong>${escapeHtml(n.prize)}</strong>!
+              <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(n.time)}</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="dismissNotif('${n.id}')">Mark Given</button>
+          </div>
+        `).join("");
+      }
+      document.getElementById("notifModal").classList.remove("hidden");
+    }
+
+    window.dismissNotif = function(id) {
+      state.notifications = state.notifications.filter(n => n.id !== id);
+      saveState();
+      openNotifModal();
+      renderAdmin();
+    };
+
+    document.getElementById("openNotifBtn").addEventListener("click", openNotifModal);
+    document.getElementById("closeNotifBtn").addEventListener("click", () => {
+      document.getElementById("notifModal").classList.add("hidden");
+    });
+    document.getElementById("clearAllNotifsBtn").addEventListener("click", () => {
+      state.notifications = [];
+      saveState();
+      openNotifModal();
+      renderAdmin();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
